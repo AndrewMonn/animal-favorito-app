@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Favorito - Formulario</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-paw"></i> Mi Animal Favorito</h1>
+            <p class="subtitle">Comparte con nosotros tu animal preferido</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-edit"></i> Ingresa tu animal favorito</h2>
+                </div>
+
+                <div class="card-body">
+                    <p class="instruction">
+                        Por favor, escribe el nombre de tu animal favorito en el campo de abajo.
+                        Puede ser cualquier animal, desde mascotas comunes hasta animales exóticos.
+                    </p>
+
+                    <!-- Formulario para enviar el animal al servidor -->
+                    <form action="/procesar-animal" method="POST" class="animal-form">
+                        <div class="form-group">
+                            <label for="animal-input">
+                                <i class="fas fa-dog"></i> Nombre del animal:
+                            </label>
+                            <input type="text" id="animal-input" name="animal"
+                                placeholder="Ej: Perro, Gato, Elefante, León..." required autofocus>
+                            <div class="hint">
+                                <i class="fas fa-lightbulb"></i> Escribe un solo animal en singular
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Enviar Animal
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i> Limpiar
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="examples">
+                        <h3><i class="fas fa-th-list"></i> Ejemplos de animales:</h3>
+                        <div class="animal-examples">
+                            <span class="animal-tag">Perro</span>
+                            <span class="animal-tag">Gato</span>
+                            <span class="animal-tag">Elefante</span>
+                            <span class="animal-tag">Águila</span>
+                            <span class="animal-tag">Delfín</span>
+                            <span class="animal-tag">Tigre</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <p>
+                        <i class="fas fa-info-circle"></i>
+                        Después de enviar, verás una página especial mostrando tu animal favorito.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3><i class="fas fa-question-circle"></i> ¿Cómo funciona?</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <p>Escribe el nombre de tu animal favorito en el campo de texto.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <p>Haz clic en "Enviar Animal" para enviar tu elección al servidor.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <p>El servidor procesará tu elección y te mostrará una página de resultado.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>
+                Aplicación creada con Node.js y Express
+                <i class="fas fa-heart" style="color: #e74c3c;"></i>
+            </p>
+            <p class="tech-info">
+                <i class="fab fa-node-js"></i> Node.js |
+                <i class="fas fa-server"></i> Express |
+                <i class="fas fa-code"></i> HTML/CSS/JS
+            </p>
+        </footer>
+    </div>
+
+    <!-- Script para funcionalidad adicional en el cliente -->
+    <script>
+        // Funcionalidad para hacer clic en los ejemplos y llenar el campo
+        document.addEventListener('DOMContentLoaded', function () {
+            const animalTags = document.querySelectorAll('.animal-tag');
+            const animalInput = document.getElementById('animal-input');
+
+            animalTags.forEach(tag => {
+                tag.addEventListener('click', function () {
+                    animalInput.value = this.textContent;
+                    animalInput.focus();
+                });
+            });
+
+            // Validación básica del formulario
+            const form = document.querySelector('.animal-form');
+            form.addEventListener('submit', function (event) {
+                const animalValue = animalInput.value.trim();
+
+                if (!animalValue) {
+                    event.preventDefault();
+                    alert('Por favor, escribe el nombre de un animal.');
+                    animalInput.focus();
+                } else if (animalValue.length > 50) {
+                    event.preventDefault();
+                    alert('El nombre del animal es demasiado largo. Máximo 50 caracteres.');
+                    animalInput.focus();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

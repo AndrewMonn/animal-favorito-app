@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Animal Favorito</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-check-circle"></i> ¡Animal Registrado!</h1>
+            <p class="subtitle">Tu animal favorito ha sido procesado correctamente</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card result-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-star"></i> Resultado</h2>
+                </div>
+
+                <div class="card-body">
+                    <div class="result-animation">
+                        <div class="animal-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="result-text">
+                            <p class="result-message">Tu animal favorito es:</p>
+                            <!-- Este es el marcador que será reemplazado por el servidor -->
+                            <div class="animal-result" id="animal-result">
+                                {{ANIMAL_FAVORITO}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="celebrate-message">
+                        <i class="fas fa-heart"></i>
+                        <p>¡Excelente elección! Los animales son seres maravillosos.</p>
+                        <i class="fas fa-heart"></i>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="/" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Volver al Formulario
+                        </a>
+                        <button id="share-btn" class="btn btn-secondary">
+                            <i class="fas fa-share-alt"></i> Compartir Resultado
+                        </button>
+                        <button id="new-animal-btn" class="btn btn-success">
+                            <i class="fas fa-plus-circle"></i> Elegir Otro Animal
+                        </button>
+                    </div>
+
+                    <div class="fun-facts">
+                        <h3><i class="fas fa-lightbulb"></i> Datos curiosos sobre animales</h3>
+                        <ul class="facts-list">
+                            <li>Los pulpos tienen tres corazones.</li>
+                            <li>Los perros pueden oler enfermedades como el cáncer.</li>
+                            <li>Las mariposas prueban con sus pies.</li>
+                            <li>Los delfines tienen nombres únicos entre ellos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <p>
+                        <i class="fas fa-code-branch"></i>
+                        Esta página fue generada dinámicamente por el servidor Node.js.
+                    </p>
+                </div>
+            </div>
+
+            <div class="technical-info">
+                <h3><i class="fas fa-cogs"></i> Información Técnica</h3>
+                <p>
+                    Esta aplicación demuestra cómo Node.js puede interceptar solicitudes HTTP,
+                    procesar datos de formularios y generar contenido HTML dinámico.
+                </p>
+                <div class="tech-details">
+                    <div class="tech-item">
+                        <strong>Ruta del formulario:</strong> POST /procesar-animal
+                    </div>
+                    <div class="tech-item">
+                        <strong>Método de procesamiento:</strong> Lectura y reemplazo en archivo HTML
+                    </div>
+                    <div class="tech-item">
+                        <strong>Tecnologías:</strong> Node.js, Express, HTML, CSS, JavaScript
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>
+                Aplicación de Animal Favorito &copy; 2023
+                <i class="fas fa-leaf" style="color: #2ecc71;"></i>
+            </p>
+            <p class="tech-info">
+                <i class="fas fa-clock"></i> Página generada: <span id="fecha-generacion"></span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Script para funcionalidad en la página de resultado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mostrar la fecha y hora actual
+            const now = new Date();
+            const fechaElemento = document.getElementById('fecha-generacion');
+            fechaElemento.textContent = now.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Obtener el animal del elemento y aplicar efectos
+            const animalResult = document.getElementById('animal-result');
+            const animalTexto = animalResult.textContent.trim();
+
+            // Agregar clase especial si el animal es común
+            const animalesComunes = ['perro', 'gato', 'pez', 'pájaro', 'conejo'];
+            if (animalesComunes.includes(animalTexto.toLowerCase())) {
+                animalResult.classList.add('common-animal');
+            }
+
+            // Botón para compartir resultado
+            document.getElementById('share-btn').addEventListener('click', function () {
+                const mensaje = `¡Mi animal favorito es: ${animalTexto}! Descubre el tuyo en esta aplicación.`;
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Mi Animal Favorito',
+                        text: mensaje,
+                        url: window.location.href
+                    });
+                } else {
+                    alert('Para compartir, copia este mensaje: ' + mensaje);
+                }
+            });
+
+            // Botón para elegir otro animal (redirige al inicio)
+            document.getElementById('new-animal-btn').addEventListener('click', function () {
+                window.location.href = '/';
+            });
+
+            // Efecto de animación al cargar la página
+            setTimeout(() => {
+                animalResult.style.transform = 'scale(1.05)';
+                animalResult.style.transition = 'transform 0.3s ease';
+
+                setTimeout(() => {
+                    animalResult.style.transform = 'scale(1)';
+                }, 300);
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

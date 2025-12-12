@@ -1,0 +1,22 @@
+{
+    "name": "animal-favorito-app",
+    "version": "1.0.0",
+    "description": "Aplicación web de dos vistas para ingresar y mostrar un animal favorito",
+    "main": "server.js",
+    "private": true,
+    "scripts": {
+        "dev": "node server.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "node",
+        "express",
+        "html",
+        "animal",
+        "formulario"
+    ],
+    "author": "Andres Luna C. <AndrewMonn>",
+    "dependencies": {
+        "express": "^4.18.2"
+    }
+}
