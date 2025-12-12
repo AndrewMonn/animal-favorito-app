@@ -12,6 +12,15 @@ Esta aplicación demuestra conceptos fundamentales de desarrollo web con Node.js
 -   Servicio de archivos estáticos
 -   Generación de contenido HTML dinámico
 
+
+## ✨ Capturas de Pantalla
+
+**Vista 1:**
+![alt text](<public/Captura de pantalla_12-12-2025_182459_localhost.jpeg>)
+
+**Vista 2:**
+![alt text](<public/Captura de pantalla_12-12-2025_183716_localhost.jpeg>)
+
 ## ✨ Características
 
 -   ✅ Interfaz moderna y responsiva
